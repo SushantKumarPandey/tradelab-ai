@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: tradelab-backend}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: tradelab-backend}}
+  template:
+    metadata: {labels: {app: tradelab-backend}}
+    spec:
+      containers:
+      - name: backend
+        image: tradelab-backend:latest
+        ports: [{containerPort: 8000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tradelab-backend}
+spec:
+  selector: {app: tradelab-backend}
+  ports: [{port: 8000, targetPort: 8000}]

@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: tradelab-db}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: tradelab-db}}
+  template:
+    metadata: {labels: {app: tradelab-db}}
+    spec:
+      containers:
+      - name: db
+        image: pgvector/pgvector:pg16
+        env:
+        - {name: POSTGRES_DB, value: tradelab}
+        - {name: POSTGRES_USER, value: tradelab}
+        - {name: POSTGRES_PASSWORD, value: tradelab}
+        ports: [{containerPort: 5432}]
