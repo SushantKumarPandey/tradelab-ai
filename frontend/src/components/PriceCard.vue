@@ -1,0 +1,1 @@
+<script setup lang='ts'>defineProps<{symbol:string,price:string|null}>()</script><template><div class='card'><h3>{{symbol}}</h3><p>{{price ?? 'loading'}}</p></div></template><style scoped>.card{background:#111827;color:white;padding:16px;border-radius:16px}</style>
