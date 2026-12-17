@@ -1,1 +1,1 @@
-<template><router-view/></template>
+<template><nav><a href='/'>Dashboard</a> <a href='/login'>Login</a> <a href='/agent'>AI Agent</a></nav><router-view/></template><style>nav{display:flex;gap:16px;padding:16px;background:#0f172a}nav a{color:white;text-decoration:none;font-weight:600}</style>
