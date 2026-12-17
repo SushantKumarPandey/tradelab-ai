@@ -1,16 +1,13 @@
 import urllib.request, json
 SYMBOLS=['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','ADAUSDT']
+IDS={'BTCUSDT':'bitcoin','ETHUSDT':'ethereum','SOLUSDT':'solana','XRPUSDT':'ripple','ADAUSDT':'cardano'}
 def get_prices():
     try:
-        url='https://api.binance.com/api/v3/ticker/price?symbols='+json.dumps(SYMBOLS).replace(' ','')
-        with urllib.request.urlopen(url,timeout=5) as r: data=json.loads(r.read())
-        return [{'symbol':d['symbol'],'price':d['price']} for d in data]
+        url='https://api.coingecko.com/api/v3/simple/price?ids='+','.join(IDS.values())+'&vs_currencies=usd'
+        req=urllib.request.Request(url,headers={'User-Agent':'TradeLabAI/1.0'})
+        with urllib.request.urlopen(req,timeout=8) as r: data=json.loads(r.read())
+        return [{'symbol':s,'price':str(data[IDS[s]]['usd'])} for s in SYMBOLS]
     except Exception:
         return [{'symbol':s,'price':None} for s in SYMBOLS]
 def get_candles(symbol='BTCUSDT',interval='1m',limit=60):
-    try:
-        url=f'https://api.binance.com/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}'
-        with urllib.request.urlopen(url,timeout=5) as r: data=json.loads(r.read())
-        return [{'time':d[0],'open':d[1],'high':d[2],'low':d[3],'close':d[4]} for d in data]
-    except Exception:
-        return []
+    return []
