@@ -1,13 +1,26 @@
-# TradeLab AI
+# TradeLab AI ⭐ Demo
 
-Paper trading and market analytics with AI agent. Virtual money only, no real trading, no investment advice.
+[![CI](https://github.com/SushantKumarPandey/tradelab-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SushantKumarPandey/tradelab-ai/actions)
 
-Stack: Vue 3 + TypeScript, FastAPI, PostgreSQL/pgvector, Docker, Kubernetes, GitHub Actions.
+Live demo: https://tradelab-ai-woad.vercel.app
+Intro: https://tradelab-ai-woad.vercel.app/intro
+Demo login: demo@tradelab.de / demo1234 (max 20 users)
 
-Demo login: demo@tradelab.de / demo1234
+Paper trading demo, virtual money only, no real trading, no investment advice.
 
-Run: docker compose up --build
-Backend: http://localhost:8000/docs
-Frontend: cd frontend && npm install && npm run dev
+## Stack
+Vue 3 TypeScript, FastAPI, PostgreSQL/pgvector, Docker, Kubernetes, GitHub Actions, Vercel, Groq free LLM optional, DiceBear avatar.
 
-Structure: frontend/ backend/app/{api,services,models,schemas,core,agent} infra/k8s docs/
+## Features
+Live prices, register/login, watchlist, paper buy/sell, portfolio, trade history, alerts, AI avatar chat with tools + light RAG.
+
+## Structure
+frontend/src/{components,views,stores,services,router,assets}
+backend/app/{api,services,repositories,models,schemas,core,agent}
+infra/k8s, docs, backend/tests
+
+## Run
+```bash
+docker compose up --build
+cd frontend && npm install && npm run dev
+```
