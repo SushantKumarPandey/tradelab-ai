@@ -1,5 +1,6 @@
 <script setup lang='ts'>import AgentAvatar from './components/AgentAvatar.vue'
 import {ref} from 'vue'
+const logged=ref(!!localStorage.getItem('token'))
 const lang=ref(localStorage.getItem('lang')||'de')
 const theme=ref(localStorage.getItem('theme')||'dark')
 function toggleLang(){lang.value=lang.value==='de'?'en':'de';localStorage.setItem('lang',lang.value);document.documentElement.lang=lang.value}
