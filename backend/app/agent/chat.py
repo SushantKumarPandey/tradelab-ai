@@ -20,9 +20,9 @@ def answer(db,user,message):
     if 'history' in text or 'trades' in text:
         trades=history(db,user.id)[:5]; return 'Recent trades: '+str([(t.side,t.symbol,str(t.quantity)) for t in trades])
     if 'portfolio' in text or 'balance' in text:
-        return f"Your portfolio: {get_portfolio(db,user)}. Virtual money only."
+        p=get_portfolio(db,user); return f"Dein Portfolio: Cash €{float(p['cash']):,.2f}, investiert €{float(p['invested']):,.2f}, Positionen {len(p['positions'])}. Virtuelles Geld."
     for s in ['btc','eth','sol','xrp','ada']:
         if s in text:
-            p=get_price(s); return f"{p['symbol']} price: {p['price']} USD. Paper trading only." if p else 'Price not available.'
+            p=get_price(s); return f"{p['symbol']} Preis: €{float(p['price']):,.2f}. Paper trading only." if p else 'Price not available.'
     notes=search_notes(message)
     return llm_answer(message, notes[0]['text']) or (notes[0]['text']+' Ask price, portfolio, watchlist or history.')
