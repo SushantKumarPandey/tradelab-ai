@@ -1,2 +1,2 @@
 # Testing Pipeline
-GitHub Actions CI: backend pytest unit+integration, frontend build. Next Vitest/Playwright.
+GitHub Actions CI: backend pytest unit+integration. Frontend build check locally / Vercel deployment. Next: Vitest/Playwright in CI.
