@@ -1,0 +1,1 @@
+# Structure\n\nbackend/app/api = routes only\nservices = business logic (reusable)\nrepositories = DB queries\nmodels = DB tables\nschemas = request/response\ncore = db, security, config\nagent = AI tools\nfrontend/src/components, views, stores, services, router, assets\ninfra/k8s = Kubernetes\nbackend/tests = tests\n.github/workflows = CI\n
